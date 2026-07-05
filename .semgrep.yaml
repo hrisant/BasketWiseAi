@@ -1,0 +1,9 @@
+rules:
+  - id: avoid-eval-exec
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+    message: "Avoid using eval() or exec() to prevent potential code injection vulnerabilities."
+    languages: [python]
+    severity: ERROR

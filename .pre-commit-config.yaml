@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: end-of-file-fixer
+        name: Fix End of Files
+        entry: uv run end-of-file-fixer
+        language: system
+        types: [text]
+        stages: [pre-commit]
+      - id: trailing-whitespace
+        name: Trim Trailing Whitespace
+        entry: uv run trailing-whitespace-fixer
+        language: system
+        types: [text]
+        stages: [pre-commit]
+      - id: semgrep
+        name: Semgrep Security Scan
+        entry: uv run semgrep scan --config .semgrep.yaml --error
+        language: system
+        types: [python]
+        stages: [pre-commit]
