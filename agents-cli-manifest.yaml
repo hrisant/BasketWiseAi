@@ -1,7 +1,7 @@
 name: basketwise-ai
 acli_version: 0.6.0
 agent_directory: basketwise_ai
-region: us-east1
+region: us-west1
 base_template: adk
 generated_at: '2026-06-24T12:37:33.821311+00:00'
 language: python

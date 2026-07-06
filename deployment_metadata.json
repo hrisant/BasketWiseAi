@@ -1,7 +1,7 @@
 {
-  "remote_agent_runtime_id": "projects/99388360404/locations/us-west1/reasoningEngines/7386791794282856448",
+  "remote_agent_runtime_id": "projects/99388360404/locations/us-west1/reasoningEngines/5098259496136867840",
   "deployment_target": "agent_runtime",
   "is_a2a": false,
   "agent_directory": "basketwise_ai",
-  "deployment_timestamp": "2026-07-01T12:38:33.639663+00:00"
+  "deployment_timestamp": "2026-07-05T20:11:10.537181+00:00"
 }
