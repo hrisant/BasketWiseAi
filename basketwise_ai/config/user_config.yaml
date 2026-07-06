@@ -1,0 +1,82 @@
+profile:
+  name: default
+  household_size: 1
+  children_in_household: false
+
+nutrition_targets:
+  basket_sugar:
+    weekly_limit_g: 150
+    adjustment_step_g: 10
+    adjustment_frequency: weekly
+
+  product_sugar:
+    max_per_100g: 15
+
+  product_salt:
+    max_per_100g: 1.5
+
+  basket_salt:
+    weekly_limit_g: 35.0
+
+ingredients:
+  avoid:
+    - palm oil
+    - aspartame
+    - nitrites
+
+  warn:
+    - glucose syrup
+    - maltodextrin
+    - artificial colors
+
+allergens:
+  # - peanuts
+  # - milk
+
+eco:
+  enabled: true
+  priority: high
+  scoring:
+    base_score: 50
+    points_per_certification: 25
+    uncertified_palm_oil_penalty: 30
+    missing_packaging_penalty: 10
+    missing_origin_penalty: 10
+
+  warn_if_missing:
+    packaging_data: true
+    origin_country: false
+
+  palm_oil:
+    allow_if_certified: true
+    accepted_certifications:
+      - RSPO
+      - Bio Suisse
+      - organic
+
+  positive_labels:
+    - Bio Suisse
+    - organic
+    - Naturaplan
+    - Fairtrade
+    - MSC
+    - ASC
+
+retrieval:
+  preferred_sources:
+    - name: Coop
+      priority: 1
+
+  fallback_sources:
+    - Open Food Facts
+
+workflow:
+  enable_alternatives: false
+  require_report_approval: true
+  data_confidence_threshold: 0.6
+
+report:
+  language: en
+  show_unknowns: true
+  show_top_sugar_contributors: true
+  max_top_contributors: 5

@@ -18,9 +18,24 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 import yaml
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CONFIG_PATH = os.path.join(PROJECT_ROOT, "config", "user_config.yaml")
-STATE_PATH = os.path.join(PROJECT_ROOT, "config", "user_state.yaml")
+def _resolve_config_dir() -> str:
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    # Local repo root (e.g. repo_root/config)
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(current_dir)))
+    if os.path.exists(os.path.join(repo_root, "config")):
+        return os.path.join(repo_root, "config")
+    # Cloud package level (e.g. /code/config)
+    package_root = os.path.dirname(os.path.dirname(current_dir))
+    if os.path.exists(os.path.join(package_root, "config")):
+        return os.path.join(package_root, "config")
+    # Direct folder package level
+    if os.path.exists(os.path.join(os.path.dirname(current_dir), "config")):
+        return os.path.join(os.path.dirname(current_dir), "config")
+    return os.path.join(repo_root, "config")
+
+CONFIG_DIR = _resolve_config_dir()
+CONFIG_PATH = os.path.join(CONFIG_DIR, "user_config.yaml")
+STATE_PATH = os.path.join(CONFIG_DIR, "user_state.yaml")
 
 # --- Pydantic Models for user_config.yaml ---
 

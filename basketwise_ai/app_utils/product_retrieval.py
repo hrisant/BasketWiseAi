@@ -181,8 +181,17 @@ def query_mock_catalog(query: str, source_name: str) -> Optional[dict]:
 
     Used when USE_MOCK_CATALOG=true for offline testing.
     """
-    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    catalog_path = os.path.join(project_root, "config", "mock_catalog.json")
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    # Local repo root (e.g. repo_root/config)
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(current_dir)))
+    catalog_path = os.path.join(repo_root, "config", "mock_catalog.json")
+    if not os.path.exists(catalog_path):
+        # Cloud package level (e.g. /code/config)
+        package_root = os.path.dirname(os.path.dirname(current_dir))
+        catalog_path = os.path.join(package_root, "config", "mock_catalog.json")
+    if not os.path.exists(catalog_path):
+        # Sibling folder package level fallback
+        catalog_path = os.path.join(os.path.dirname(current_dir), "config", "mock_catalog.json")
     if not os.path.exists(catalog_path):
         return None
 
@@ -287,6 +296,15 @@ async def retrieve_product(query: str, raw_name: str, ordered_sources: List[str]
                 await asyncio.sleep(POLITENESS_DELAY_S)
                 return product
             await asyncio.sleep(POLITENESS_DELAY_S)
+
+    # 3c. Mock catalog fallback (if live lookup returned nothing or was rate-limited)
+    for source in ordered_sources:
+        result = query_mock_catalog(query, source)
+        if result:
+            product = _mock_to_product_data(result, source)
+            _product_cache[cache_key] = product
+            logger.info("Found '%s' via mock catalog fallback → %s", query, product.name)
+            return product
 
     # 4. Nothing found
     placeholder = _unknown_placeholder(raw_name)

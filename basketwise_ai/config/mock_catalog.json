@@ -1,0 +1,42 @@
+{
+  "Coop": [
+    {
+      "name": "Coop Bio Milk 1L",
+      "brand": "Coop Bio",
+      "sugar_per_100g": 4.7,
+      "salt_per_100g": 0.1,
+      "ingredients": ["milk"],
+      "origin_country": "Switzerland",
+      "certifications": ["Bio Suisse", "organic"]
+    },
+    {
+      "name": "Coop Bio Yogurt Nature 500g",
+      "brand": "Coop Bio",
+      "sugar_per_100g": 3.5,
+      "salt_per_100g": 0.1,
+      "ingredients": ["yogurt nature", "milk protein"],
+      "origin_country": "Switzerland",
+      "certifications": ["Bio Suisse", "organic"]
+    }
+  ],
+  "Open Food Facts": [
+    {
+      "name": "Ovomaltine Crunchy Cream 400g",
+      "brand": "Ovomaltine",
+      "sugar_per_100g": 50.0,
+      "salt_per_100g": 0.25,
+      "ingredients": ["sugar", "rapeseed oil", "barley malt extract", "condensed whey", "hazelnuts", "palm oil"],
+      "origin_country": "Belgium",
+      "certifications": []
+    },
+    {
+      "name": "Organic Bananas",
+      "brand": "Generic",
+      "sugar_per_100g": 12.0,
+      "salt_per_100g": 0.0,
+      "ingredients": ["banana"],
+      "origin_country": "Ecuador",
+      "certifications": ["organic"]
+    }
+  ]
+}

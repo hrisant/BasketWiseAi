@@ -585,7 +585,7 @@ DASHBOARD_HTML = """
                         <span id="lastAdjustedDate" style="color: #9ca3af; font-size: 13px;">--</span>
                     </div>
                     <button class="btn btn-secondary" style="font-size: 12px;" onclick="triggerCronJob()">
-                        ⚡ Simulate Weekly Cron Job
+                        ⚡ Simulate Cron Job
                     </button>
                 </div>
             </div>
@@ -1374,7 +1374,7 @@ async def get_pending():
     """Queries session histories and lists unresolved human-in-the-loop interrupts."""
     if LOCAL_TESTING:
         try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
+            async with httpx.AsyncClient(timeout=30.0) as client:
                 response = await client.get(f"{AGENT_RUN_SERVICE_URL}/api/pending")
                 if response.status_code != 200:
                     raise HTTPException(status_code=response.status_code, detail=response.text)
@@ -1616,7 +1616,7 @@ class SugarLimitResponse(BaseModel):
 async def get_sugar_limit_state():
     """Proxies GET request to the Agent Server to retrieve current sugar limit state."""
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.get(f"{AGENT_SERVICE_URL}/api/sugar-limit/state")
             if response.status_code != 200:
                 raise HTTPException(status_code=response.status_code, detail=response.text)
@@ -1629,7 +1629,7 @@ async def get_sugar_limit_state():
 async def cron_adjust_limit():
     """Proxies POST request to the Agent Server to simulate the weekly cron job."""
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.post(f"{AGENT_SERVICE_URL}/api/cron/adjust-limit")
             if response.status_code != 200:
                 raise HTTPException(status_code=response.status_code, detail=response.text)
@@ -1642,7 +1642,7 @@ async def cron_adjust_limit():
 async def respond_to_proposal(action: SugarLimitResponse):
     """Proxies POST request to the Agent Server to submit approval/decline decision."""
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.post(
                 f"{AGENT_SERVICE_URL}/api/sugar-limit/respond",
                 json=action.model_dump()
@@ -1659,7 +1659,7 @@ async def get_history():
     """Queries completed sessions and returns purchase history."""
     if LOCAL_TESTING:
         try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
+            async with httpx.AsyncClient(timeout=30.0) as client:
                 response = await client.get(f"{AGENT_RUN_SERVICE_URL}/api/history")
                 if response.status_code != 200:
                     raise HTTPException(status_code=response.status_code, detail=response.text)

@@ -120,10 +120,18 @@ You are an expert shopping assistant. Parse the user's raw text/list representin
 Raw Basket Input:
 {raw_input_text}
 
-For each item:
+Follow these strict directives:
 1. Extract the raw name exactly as it appears in the input.
-2. Generate a clean, lowercase `normalized_query` that removes the quantities, units, and brand-generic keywords to leave a clean search query.
-3. Extract any numerical quantity (like 500, 1, 2) and normalize the unit to standard abbreviation (like 'g', 'kg', 'l', 'ml', 'pcs', 'pack'). If no quantity/unit is mentioned, set them to null.
+2. Generate a clean, lowercase `normalized_query` that removes the quantities, units, and brand-generic keywords to leave a clean search query. Keep only the core product name (e.g. "fresh organic apples 500g" -> query: "apples", raw: "fresh organic apples 500g").
+3. Extract any numerical quantity (like 500, 1, 2).
+4. Normalize the quantity unit to a standard lowercase abbreviation:
+   - Use 'g' for grams
+   - Use 'kg' for kilograms
+   - Use 'l' for liters
+   - Use 'ml' for milliliters
+   - Use 'pcs' for pieces/counts (like "3 apples", "4 eggs")
+   - Use 'pack' for packets/cartons
+   - If no quantity or unit is mentioned, set them to null.
 """,
     output_schema=NormalizedBasket,
     output_key="normalized_basket"
@@ -380,8 +388,12 @@ Avoid Flags:
 Warning Flags:
 {basket_evaluation.warn_flags}
 
-Write a very brief, friendly health summary of this grocery basket (2-3 sentences max).
-Directly mention if any limits are exceeded or any critical warnings/allergens were matched. Keep it conversational and encouraging!
+Follow these strict directives:
+1. Write a very brief, friendly health summary of this grocery basket (2-3 sentences max).
+2. Directly mention if any limits are exceeded or any critical warnings/allergens were matched.
+3. Compare the totals directly against the targets (e.g., if sugar is well below the target limit, reassure the user).
+4. Call out the specific top contributing products if any target limit is exceeded.
+5. Keep the tone conversational, helpful, and encouraging!
 """,
     output_key="human_report"
 )
@@ -449,8 +461,12 @@ Current Basket:
 User's Modification Request:
 {user_modification_msg}
 
-Apply the user's modifications (adding new items, removing existing items, or adjusting quantities).
-Return the updated, complete list of all products in the basket.
+Follow these strict directives:
+1. Apply the user's modifications (adding new items, removing existing items, or adjusting quantities).
+2. For additions/substitutions, generate a clean, lowercase `normalized_query` and a matching `raw_name`.
+3. If the request is to swap/substitute, remove the old item and add the new one.
+4. IMPORTANT: Any items in the Current Basket that are NOT mentioned or affected by the user's request MUST be preserved exactly as they are. Do not alter their names, quantities, or drop them from the list.
+5. Return the updated, complete list of all products in the basket.
 """,
     output_schema=NormalizedBasket,
     output_key="normalized_basket"

@@ -1,0 +1,9 @@
+nutrition_targets:
+  basket_sugar:
+    current_weekly_limit_g: 240.0
+    last_proposed_limit_g: 240.0
+    last_adjusted_at: '2026-07-05'
+    pending_proposal:
+      proposed_weekly_limit_g: 240.0
+      status: approved
+      reason: Move 10g closer to the final weekly target of 150g.
